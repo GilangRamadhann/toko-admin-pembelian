@@ -1,0 +1,19 @@
+{
+  "name": "toko-admin-pembelian",
+  "version": "1.0.0",
+  "description": "Sistem admin sederhana untuk input dan cancel pembelian",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.0",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

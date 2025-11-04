@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS toko_app;
+USE toko_app;
+DROP TABLE IF EXISTS pembelian;
+DROP TABLE IF EXISTS stok;
+DROP TABLE IF EXISTS produk;
+CREATE TABLE produk (id INT AUTO_INCREMENT PRIMARY KEY, kode VARCHAR(50), nama VARCHAR(100), harga DECIMAL(12,2));
+CREATE TABLE stok (id INT AUTO_INCREMENT PRIMARY KEY, produk_id INT, qty INT, FOREIGN KEY (produk_id) REFERENCES produk(id));
+CREATE TABLE pembelian (id INT AUTO_INCREMENT PRIMARY KEY, produk_id INT, qty INT, total DECIMAL(12,2), status ENUM('SUKSES','DIBATALKAN'), created_at DATETIME, FOREIGN KEY (produk_id) REFERENCES produk(id));
+INSERT INTO produk (kode,nama,harga) VALUES ('PRD001','Kopi Hitam Sachet',3000),('PRD002','Teh Celup 25 pcs',8000),('PRD003','Gula Pasir 1kg',14000),('PRD004','Minyak Goreng 1L',18000),('PRD005','Beras Putih 5kg',65000),('PRD006','Mie Instan Ayam',3000),('PRD007','Sabun Cuci Piring',12000),('PRD008','Shampoo 170ml',22000),('PRD009','Susu UHT 1L',21000),('PRD010','Cokelat Batang 60g',9000);
+INSERT INTO stok (produk_id,qty) VALUES (1,100),(2,80),(3,70),(4,60),(5,40),(6,200),(7,50),(8,45),(9,55),(10,90);

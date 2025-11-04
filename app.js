@@ -1,0 +1,17 @@
+const express = require('express');
+const path = require('path');
+const dotenv = require('dotenv');
+dotenv.config();
+const app = express();
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+const produkRoutes = require('./routes/produk');
+const pembelianRoutes = require('./routes/pembelian');
+app.use('/produk', produkRoutes);
+app.use('/pembelian', pembelianRoutes);
+app.get('/', (req, res) => res.redirect('/pembelian'));
+const port = process.env.PORT || 3000;
+app.listen(port, () => console.log(`Server jalan di http://localhost:${port}`));
